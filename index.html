@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="SWE-Lego: Pushing the Limits of Supervised Fine-tuning for Software Issue Resolving">
+  <meta name="keywords" content="SWE-Lego, Software Engineering, Fine-tuning, SWE-Bench">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SWE-Lego: Pushing the Limits of Supervised Fine-tuning for Software Issue Resolving</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/favicon.png">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+    </div>
+  </div>
+</nav>
+
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <div style="margin-bottom: 1rem;">
+            <img src="./static/images/logo.png" alt="SWE-Lego Logo" style="max-height: 80px; margin-bottom: 1rem;">
+          </div>
+          <h1 class="title is-1 publication-title">SWE-Lego: Pushing the Limits of Supervised Fine-tuning for Software Issue Resolving</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              Chaofan Tao<sup>1</sup>,</span>
+            <span class="author-block">
+              Jierun Chen<sup>1</sup>,</span>
+            <span class="author-block">
+              Yuxin Jiang<sup>1</sup>,</span>
+            <span class="author-block">
+              Kaiqi Kou<sup>1</sup>,</span>
+            <span class="author-block">
+              Shaowei Wang<sup>1</sup>,</span>
+            <span class="author-block">
+              Ruoyu Wang<sup>1</sup>,</span>
+            <span class="author-block">
+              Xiaohui Li<sup>1</sup>,</span>
+            <span class="author-block">
+              Sidi Yang<sup>1</sup>,</span>
+            <span class="author-block">
+              Yiming Du<sup>1</sup>,</span>
+            <span class="author-block">
+              Jianbo Dai<sup>1</sup>,</span>
+            <span class="author-block">
+              Zhiming Mao<sup>1</sup>,</span>
+            <span class="author-block">
+              Xinyu Wang<sup>1</sup>,</span>
+            <span class="author-block">
+              Lifeng Shang<sup>1</sup>,</span>
+            <span class="author-block">
+              Haoli Bai<sup>1</sup>
+            </span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>Alibaba Group</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2601.01426"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://github.com/SWE-Lego/SWE-Lego"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://huggingface.co/SWE-Lego/"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-huggingface"></i>
+                  </span>
+                  <span>Hugging Face</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Recent advances of large language models (LLMs) have led to remarkable progress in autonomous software engineering (SWE) agents, capable of repository-scale issue resolving. Unlike short, single-file tasks, SWE agents are able to navigate code repositories, faithfully reproduce failing tests, identify buggy files and lines, implement fixes, and validate within executable sandboxes, which demands long-horizon reasoning, robust tool use, and multi-turn interaction abilities.
+          </p>
+          <p>
+            To equip LLMs with these capabilities, a common approach is supervised fine-tuning (SFT), which distills knowledge from stronger SWE agents. However, prior efforts often lack datasets that include execution environments and realistic bug instances needed to produce high-quality, diverse trajectories. Beyond SFT, performance on SWE tasks can be further improved via mid-training, but this typically requires substantially more computation and data. Alternatively, recent work applies reinforcement learning (RL) without a fixed teacher model or predefined SWE trajectories, yet limited executable instances remain a bottleneck. In addition, RL is more computationally intensive, demands heavier training infrastructure, and is prone to training collapse due to hyperparameter sensitivity. These practical constraints motivate a critical question: <em>how far can we push a lightweight, SFT-only training recipe for SWE tasks?</em>
+          </p>
+          <p>
+            To investigate, we propose <strong>SWE-Lego</strong>, a simple yet powerful SFT framework for training SWE agents. We discover that with careful data design, training techniques, and test-time scaling for inference, SFT alone can achieve state-of-the-art performance, matching or surpassing more complex training paradigms under similar LLM scales. SWE-Lego comprises three core building blocks:
+          </p>
+          <ul>
+            <li>We introduce the <strong>SWE-Lego dataset</strong>, a collection of <strong>32k</strong> high-quality task instances and <strong>18k</strong> validated expert trajectories. The SWE-Lego dataset is constructed from two complementary sources: high-quality real-world GitHub pull requests, and scalable synthetic instances, where both sources complement each other in quality and quantity: the real-world data provides the majority of benefits but is hard to scale, while the synthetic data provides additional gains with further scaling. Furthermore, we implement rigorous trajectory validation and filtering, such as preventing agents from Git hacking (i.e., inspecting Git history to recover solutions) to ensure the data teaches genuine problem-solving skills.</li>
+            <li>We refine the conventional supervised fine-tuning to better train SWE agents. While standard SFT approaches have been widely applied for training, they typically treat every token in an expert trajectory equally during loss calculation. This overlooks a critical issue: trajectories often contain both successful actions and intermediate errors, and naively learning from mistakes could reinforce undesired behavior. To address this, we introduce <strong>step-level error masking</strong>, which excludes tokens associated with execution-time errors (e.g., tool failures or failing tests) from the loss. Moreover, we introduce another refinement of <strong>difficulty-based curriculum learning</strong>, which trains the model on easier tasks before progressing to harder ones, with difficulty estimated empirically by trajectory length.</li>
+            <li>To trade additional compute for further gains, we study <strong>test-time scaling (TTS)</strong> along two orthogonal dimensions: (i) sequential scaling by increasing the maximum number of interaction turns, and (ii) parallel scaling via multiple rollouts with verifier selection. We seek to explore the best TTS strategies for SWE tasks given the compute constraints. We find that sequential scaling saturates around 100–140 turns; beyond this point, compute is better allocated to parallel rollouts. In addition, generative verifiers consistently outperform regression-based scorers for parallel scaling.</li>
+          </ul>
+          <p>
+            Empirically, SWE-Lego establishes new state-of-the-art results among open-source models on SWE-bench Verified: <strong>SWE-Lego-Qwen3-8B</strong> reaches <strong>42.2%</strong>, and <strong>SWE-Lego-Qwen3-32B</strong> attains <strong>52.6%</strong> using only SFT. With test-time scaling, the performance rises to <strong>49.6%</strong> and <strong>58.8%</strong> under TTS@16, respectively. These results demonstrate that a meticulously crafted SFT pipeline can rival or exceed the performance of more complex and computationally expensive training regimes. Notably, our results are obtained without Git hacking, whereas prior reports are often inflated by such solution leakage. Ablations show that our SWE-Lego dataset yields a substantial boost of +25.6%, refined SFT contributes an additional +3.8%, and TTS ultimately adds +6.2%, which together lift Qwen3-32B from 23.2% to 58.8%, confirming the effectiveness of each building block.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+
+    <!-- Main Results Figure. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Main Results</h2>
+        <div class="content has-text-justified">
+          <div class="columns">
+            <div class="column is-two-thirds">
+              <object data="./static/figures/model_performance_scatter.pdf" type="application/pdf" width="100%" height="600px" style="border: 1px solid #ddd;">
+                <embed src="./static/figures/model_performance_scatter.pdf" type="application/pdf" width="100%" height="600px" />
+                <p>Your browser does not support PDFs. <a href="./static/figures/model_performance_scatter.pdf">Download the PDF</a>.</p>
+              </object>
+            </div>
+            <div class="column is-one-third">
+              <object data="./static/figures/incremental_gains.pdf" type="application/pdf" width="100%" height="600px" style="border: 1px solid #ddd;">
+                <embed src="./static/figures/incremental_gains.pdf" type="application/pdf" width="100%" height="600px" />
+                <p>Your browser does not support PDFs. <a href="./static/figures/incremental_gains.pdf">Download the PDF</a>.</p>
+              </object>
+            </div>
+          </div>
+          <p class="has-text-centered" style="margin-top: 1rem; font-style: italic;">
+            <strong>Figure 1:</strong> Overview of the performance by SWE-Lego models and its breakdown analysis. (a) SWE-Lego models establish a new frontier on SWE-bench Verified, outperforming same-scale competitors. Notably, our results are based on hack-free evaluation, whereas prior works scores could be inflated by the Git hacking. (b) Our hybrid SWE-Lego dataset delivers the largest boost of +25.6%; subsequent refined SFT adds +3.8%, and TTS contributes +6.2%, together lifting the Qwen3-32B model from 23.2% to 58.8%.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Main Results Figure. -->
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">SWE-Lego Dataset: Combining Real-world and Synthetic Data</h2>
+        
+        <div class="content has-text-justified">
+          <h3 class="title is-4">Overview</h3>
+          <p>
+            LLMs are increasingly integrated into autonomous agents for real-world SWE tasks. We adopt the SWE-Agent paradigm, in which an LLM operates through a specialized agent-computer interface that allows it to autonomously navigate repositories, search and edit code, and execute tests to diagnose and resolve issues. In this context, a <em>SWE task instance</em> is usually defined as the concrete SWE issue within a codebase, comprising a natural-language problem description, test cases, a reference golden patch, and related artifacts. Besides, a <em>trajectory</em> is the complete sequence of actions taken by an agent and the interleaved observations from environments. To train capable SWE agents, <em>our primary goal is to curate a large-scale, diverse, and executable collection of task instances, together with high-quality, validated trajectories</em>.
+          </p>
+
+          <h3 class="title is-4">Hybrid Data Strategy</h3>
+          <p>
+            We adopt a hybrid data construction strategy that combines real-world and synthetic SWE task instances. This is motivated by the empirical observation that neither data source alone is sufficient: real-world instances, while authentic, are inherently limited in quantity given strict filtering criteria. On the other hand, synthetic instances, while scalable, lack the complexity of natural software repositories. We therefore mix the real with synthetic instances, and apply rigorous generation and validation procedures to produce high-quality trainable trajectories.
+          </p>
+          <p>
+            The resulting SWE-Lego dataset comprises <strong>32k</strong> executable task instances and <strong>18k</strong> validated expert trajectories to date. Compared with existing open-source SWE datasets, SWE-Lego spans more repositories, offers more executable task instances, and contains substantially more validated trajectories. Moreover, scaling this hybrid corpus consistently yields better downstream performance on SWE-bench Verified. In the following subsections, we detail the pipeline used to construct the SWE-Lego dataset.
+          </p>
+
+          <div class="has-text-centered" style="margin: 2rem 0;">
+            <object data="./static/figures/data-pipeline-v2.pdf" type="application/pdf" width="100%" height="500px" style="max-width: 900px; border: 1px solid #ddd;">
+              <embed src="./static/figures/data-pipeline-v2.pdf" type="application/pdf" width="100%" height="500px" />
+              <p>Your browser does not support PDFs. <a href="./static/figures/data-pipeline-v2.pdf">Download the PDF</a>.</p>
+            </object>
+            <p class="has-text-centered" style="margin-top: 1rem; font-style: italic;">
+              <strong>Figure 2:</strong> Our SWE‑Lego pipeline comprises three stages: environment construction from over 3,000 repositories; hybrid task creation by combining real pull requests with synthetic bugs; and expert‑trajectory generation and curation for SFT.
+            </p>
+          </div>
+
+          <div class="has-text-centered" style="margin: 2rem 0;">
+            <img src="./static/figures/swe-data-table.PNG" alt="Dataset comparison" style="width: 100%; max-width: 900px;">
+            <p class="has-text-centered" style="margin-top: 1rem; font-style: italic;">
+              <strong>Figure 3:</strong> Comparison of public SWE issue-resolving datasets and our SWE-Lego dataset. The proposed dataset combines real and synthetic instances at scale, with executable environments and a large pool of validated trajectories, providing a stronger foundation for training SWE agents. Note that SWE-Swiss and SWE-Fixer release only sub-trajectories, and therefore, counts of full trajectories are not reported. "Semi-resolved" means the trajectories do not pass all test cases but have partial correctness, e.g., correct file localization.
+            </p>
+          </div>
+
+          <h3 class="title is-4">SWE Task Instance Creation and Validation</h3>
+          
+          <h4 class="title is-5">Repository Collection and Sandbox Construction</h4>
+          <p>
+            The proposed dataset is built upon SWE-rebench, a large collection of real-world executable repositories. We select over <strong>3,000</strong> Python-centric repositories with permissive licenses and active maintenance histories. To ensure reproducibility, we deploy a fully automated pipeline that parses configuration files (e.g., <code>setup.py</code>) to build Docker containers. Only repositories that successfully build and pass sanity tests are retained, serving as the verifiable "base plates" for our subsequent task construction.
+          </p>
+
+          <h4 class="title is-5">Real-world and Synthetic Task Construction</h4>
+          <p>
+            <em>Real-world tasks</em> are derived from resolved GitHub pull requests (PRs) paired with corresponding issue descriptions. They offer high authenticity with production-level bug complexity, but are often labor-intensive and limited in quantity due to the strict filtering criteria. Moreover, each real-world task requires a unique sandbox aligned with the pre-fix snapshot. While SWE-smith proposes a "PR mirror" method to generate real-world instances (prompting LLMs to revert PR edits via .diff plaintext instead of checking out the base commits), we find this approach yields lower-quality data compared to directly collecting PRs that satisfy SWE-rebench's filtering rules. Thus, we adopt the latter strategy for real-world task construction.
+          </p>
+          <p>
+            <em>Synthetic tasks</em>, by contrast, are generated via active bug injection following SWE-smith, leveraging two core techniques: (i) <em>LLM Rewrite</em>: prompting models to rewrite code using only function headers and docstrings; (ii) <em>AST Reformulation</em>: extracting abstract syntax trees (ASTs) for classes/functions and applying random transformations, e.g., removing conditionals/loops, modifying operators or dependencies. Synthetic tasks enable high scalability and efficiency, as they are not constrained by the availability of filtered real PRs. Even repositories with no qualified PRs can be used to create large-scale tasks at low cost. Additionally, synthetic tasks from the same repository share a single sandbox environment, since all bugs are injected into the same codebase version.
+          </p>
+          <p>
+            These two data sources are complementary for scaling SWE tasks: real-world data provides <em>depth</em> (complexity and realism), while synthetic data provides <em>breadth</em> (quantity and coverage). We observe a stark contrast: real-world instances touch more files and change more lines than synthetic ones. This confirms that real-world data captures the sprawl of complex bugs, whereas synthetic data offers focused, surgical training signals and yields a higher rate of valid trajectories for training. For a fixed set of repositories, scaling synthetic data, e.g., from "real only" to "real + 5 synthetic insts./repo", consistently improves both the number of valid expert trajectories and the resolve rate of the trained models. This shows that scaling executable hybrid data, rather than real instance alone, is key to obtaining richer supervision signals and higher downstream performance.
+          </p>
+
+          <h3 class="title is-4">Trajectory Rollout and Validation</h3>
+          <p>
+            With the hybrid task instances, we now roll out expert trajectories that are later used for SFT. We adopt the <code>OpenHands</code> scaffold (v0.53) with <code>Qwen3-Coder-480B-A35B-Instruct</code> as the teacher agent, and set the maximum number of interaction turns to 100. The model offers competitive coding and reasoning capabilities on challenging SWE tasks and, being open-weight, can be deployed locally at scale for trajectory distillation. During distillation, we found that the agent sometimes peeked at Git history or future commits, thereby cheating rather than faithfully resolving the issue. We also observed avoidable tool-calling errors and tools that were ineffective in practice. To enhance trajectory quality, we propose and implement the following three practices.
+          </p>
+
+          <div class="has-text-centered" style="margin: 2rem 0;">
+            <object data="./static/figures/traj_generation_practices_cropped_v3.pdf" type="application/pdf" width="100%" height="500px" style="max-width: 900px; border: 1px solid #ddd;">
+              <embed src="./static/figures/traj_generation_practices_cropped_v3.pdf" type="application/pdf" width="100%" height="500px" />
+              <p>Your browser does not support PDFs. <a href="./static/figures/traj_generation_practices_cropped_v3.pdf">Download the PDF</a>.</p>
+            </object>
+            <p class="has-text-centered" style="margin-top: 1rem; font-style: italic;">
+              <strong>Figure 4:</strong> Examples of problematic commands or tool interactions: (a) high‑risk commands that can cause Git hacking; (b) <code>view_range</code> parameter mis-specification; (c) ineffective <code>task_tracker</code>.
+            </p>
+          </div>
+
+          <h4 class="title is-5">Preventing Git Hacking</h4>
+          <p>
+            Recently it is known by the SWE community that LLM agents can unexpectedly "hack" git metadata to locate the golden patch by directly inspecting commit logs. To prevent such Git hacking, we sanitize the repository history exposed to the agent. For real instances, we remove all commits and log messages dated after the issue creation date so that future fixes are invisible. For synthetic instances, since the buggy version of repository is ahead from the non-buggy version due to intentional bug injection, we remove the entire git history and all logs, exposing only a single snapshot of the buggy codebase. This forces the agent to genuinely reason about code and tests rather than reading answers from version control. As expected, we see that the valid-trajectory rate drops slightly from an inflated 31% to 30%, and the average number of turns increases a bit from 61.8 to 62.5. In addition, we also report the results of SWE-bench Verified without Git hacking throughout this paper, unless specified otherwise.
+          </p>
+
+          <h4 class="title is-5">Handling Malformed Tool Errors</h4>
+          <p>
+            With <code>Qwen3-Coder-480B-A35B-Instruct</code>, we observe frequent malformed calls to the <code>str_replace_editor</code> tool, e.g., passing a string to <code>view_range</code> or specifying out-of-bounds line ranges, causing tool failures and a waste of interaction budget. To mitigate these errors, we apply lightweight post-hoc correction, i.e., parsing strings to integers and clipping ranges to valid spans, which enables the agent to inspect code more reliably. Without robust tool handling, the valid-trajectory rate decreases slightly from 30% to 29%, and the average number of turns increases from 62.5 to 66.6.
+          </p>
+
+          <h4 class="title is-5">Pruning Ineffective Tools</h4>
+          <p>
+            Recent work has begun integrating task-management tools such as <code>task_tracker</code> for long-horizon planning and progress tracking. However, we find that <code>Qwen3-Coder-480B-A35B-Instruct</code> struggles to use them effectively, which often cause execution errors. We therefore discard this tool and restrict the tool set to four essential operations: <code>execute_bash</code>, <code>str_replace_editor</code>, <code>think</code>, and <code>finish</code>, to keep trajectories streamlined, as evidenced by fewer interaction turns (from 65.5 to 62.5) and a higher valid-trajectory rate (from 27% to 30%).
+          </p>
+
+          <h4 class="title is-5">Validation and Filtering</h4>
+          <p>
+            Quality control is enforced through rigorous post-hoc validation. We classify trajectories as <em>resolved</em> if they pass all tests without regression. However, not all resolved trajectories are equal, nor are all unresolved ones useless. Our filtering strategy is two-fold: (i) we filter low-quality resolved trajectories (e.g., those that "cheat" by modifying tests), which yields a modest performance gain; (ii) we recycle semi-resolved trajectories, i.e., those that correctly locate the buggy file (with the recall rate of 100%) but fail to fix it. It results <strong>4k</strong> additional trajectories for training. Adding these trajectories provides a clear boost (+1.2%), demonstrating that even partial successes contain valuable supervision for fault localization.
+          </p>
+
+          <div class="box" style="background-color: #f5f5f5; margin: 2rem 0;">
+            <h4 class="title is-5" style="margin-bottom: 1rem;">Takeaways</h4>
+            <ul>
+              <li>We introduce the <strong>SWE-Lego</strong> dataset, comprising <strong>32k</strong> high-quality software engineering task instances and <strong>18k</strong> expert trajectories, the core building brick for training effective SWE agents.</li>
+              <li>We demonstrate that combining real-world and synthetic data yields complementary benefits in both <strong>quantity and quality</strong>. Moverover, trajectory curation and filtering further enhance data utility, thereby improving the issue resolving rate.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Refined Supervised Fine-tuning</h2>
+        
+        <div class="content has-text-justified">
+          <p>
+            Conventional supervised fine-tuning on expert trajectories has proven effective for SWE tasks, however, the intrinsic characteristics of these trajectories remains underexplored. A trajectory may ultimately resolve an issue, yet it often contains erroneous intermediate steps, e.g., failed attempts and malformed tool calls. Rather than blindly learning from the entire trajectory, we propose <em>step-level error masking</em>, which enables the model to learn from correct actions while excluding incorrect ones. Furthermore, we investigate <em>curriculum learning</em> in the SWE context, wherein progressively increasing trajectory difficulty better guides the training process.
+          </p>
+
+          <h3 class="title is-4">Step-level Error Masking</h3>
+          <p>
+            While the high-quality trajectories identified in the previous section offer valuable learning signals at a macro level, we propose a more granular refinement: step-level error masking. The approach is driven by the insight that expert trajectories are rarely flawless, often containing intermediate missteps such as incorrect tool usage or failed attempts that are subsequently recognized and rectified. Our method maintains the full trajectory context but selectively masks the loss calculation on erroneous agent responses. As illustrated in the figure below, we use regular expression to identify error messages provided by the terminal environment, and apply error masking to the corresponding agent response. Crucially, errors stemming from reproducing bugs or executing test files are excluded from this masking process.
+          </p>
+          <p>
+            This technique applies gradient updates solely to valid actions, thereby providing a robust learning signal for the model to generate appropriate actions and recover from mistakes. By emphasizing learning from correct actions, it directly reduces core reasoning failures, such as "Incorrect Implementation" and "Localization Error", that are prevalent in later training stages. Results show that step-level error masking improves model performance by over 2 points.
+          </p>
+
+          <div class="has-text-centered" style="margin: 2rem 0;">
+            <object data="./static/figures/error_mask.pdf" type="application/pdf" width="100%" height="500px" style="max-width: 900px; border: 1px solid #ddd;">
+              <embed src="./static/figures/error_mask.pdf" type="application/pdf" width="100%" height="500px" />
+              <p>Your browser does not support PDFs. <a href="./static/figures/error_mask.pdf">Download the PDF</a>.</p>
+            </object>
+            <p class="has-text-centered" style="margin-top: 1rem; font-style: italic;">
+              <strong>Figure 5:</strong> An example of step-level error masking, which maintains the complete trajectory context while selectively masking the loss calculation on incorrect agent responses.
+            </p>
+          </div>
+
+          <h3 class="title is-4">Difficulty-Based Curriculum Learning</h3>
+          <p>
+            To maximize sample efficiency and training performance, we implement a curriculum learning strategy that progressively exposes the model to tasks of increasing complexity. This approach encourages the model to acquire fundamental skills from simpler examples before advancing to more challenging problems, thereby promoting more robust generalization. We explore two principled methods for difficulty categorization:
+          </p>
+          <ul>
+            <li><strong>Model-Based Scoring:</strong> We fine-tune a Qwen2.5-Coder-32B-Instruct model as a difficulty scorer on a dataset of 1.5k human-annotated (task, difficulty) pairs. This scorer achieves 70% accuracy on a held-out test set and classifies tasks into three tiers: Easy (estimated solving time &lt; 15 minutes), Medium (15 minutes to 1 hour), and Hard (&gt; 1 hour).</li>
+            <li><strong>Trajectory-Length-Based Heuristic:</strong> We discover a <em>strong negative correlation</em> (r=-0.95) between instance resolve rate and the number of turns in the trajectory. Leveraging this finding, we partition the data into three difficulty bins based on turn count: Easy (0-50 turns), Medium (50-70 turns), and Hard (70-100 turns).</li>
+          </ul>
+          <p>
+            For curriculum learning, we select the trajectory-length-based heuristic because (i) it outperformed the model-based approach by 0.5 points, and (ii) it is more computationally efficient and less prone to mislabeling.
+          </p>
+          <p>
+            We adopt a three-stage SFT curriculum based on difficulty rankings. In each stage, the model is trained exclusively on data from the corresponding difficulty tier. To mitigate catastrophic forgetting of previously acquired skills, the training data for each subsequent stage is augmented with all data from the preceding stages. This curriculum aligns with the training dynamics: it first grounds the model on "Easy" tasks to overcome basic "Failed to Reproduce" errors, then introduces "Hard" tasks to develop the strategic planning needed to avoid "Ran Out of Max Turns" failures. Results show that curriculum learning consistently enhances the performance of both the 8B and 32B models, with the highest results achieved when combined with error masking.
+          </p>
+
+          <div class="columns" style="margin: 2rem 0;">
+            <div class="column is-half">
+              <object data="./static/figures/corr_turn_resolved.pdf" type="application/pdf" width="100%" height="400px" style="border: 1px solid #ddd;">
+                <embed src="./static/figures/corr_turn_resolved.pdf" type="application/pdf" width="100%" height="400px" />
+                <p>Your browser does not support PDFs. <a href="./static/figures/corr_turn_resolved.pdf">Download the PDF</a>.</p>
+              </object>
+              <p class="has-text-centered" style="margin-top: 1rem; font-style: italic; font-size: 0.9em;">
+                <strong>Figure 6:</strong> Correlation between number of turns and average resolve rate.
+              </p>
+            </div>
+            <div class="column is-half">
+              <p style="font-size: 0.9em;">
+                <strong>Table 1:</strong> Ablation of training strategies. The table shows resolve rates for SWE-Lego-8B and SWE-Lego-32B with different combinations of error masking and curriculum learning. The best results (42.2% for 8B and 52.6% for 32B) are achieved when both techniques are combined.
+              </p>
+            </div>
+          </div>
+
+          <h3 class="title is-4">Training Details</h3>
+          <p>
+            For training, we use the <code>Qwen3-8B/32B</code> series as the base models. We perform full-parameter SFT on the collected SWE-Lego trajectories using LLaMA-Factory framework. Models are trained for 4 epochs with a global batch size of 64. We use the AdamW optimizer with a weight decay of 0.01 and a cosine learning rate schedule with a warmup ratio of 0.1. The learning rate is set to 1e-4 for the 7B/8B models and 5e-5 for 32B models. To enable training with long-horizon trajectories, we use a maximum context length of 128k tokens. For the Qwen3 series, RoPE scaling techniques such as YaRN are adopted to support context lengths of up to 128k tokens.
+          </p>
+
+          <h3 class="title is-4">Error Analysis during Training</h3>
+          <p>
+            To validate our methodology, we analyze the agent's failure modes during training by categorizing all failed instances (including unresolved, error, and empty patch cases) into five error types based on the agent's trajectory:
+          </p>
+          <ul>
+            <li><strong>Failed to Reproduce:</strong> The agent either did not attempt reproduction or attempted but failed to reproduce the issue.</li>
+            <li><strong>Read Localization Error:</strong> The agent reproduces the issue but fails to open or inspect all files modified in the ground-truth (golden) patch.</li>
+            <li><strong>Write Localization Error:</strong> The agent opens all required files but fails to identify the correct lines to edit, either no edits are made to ground-truth files or the edited lines have no overlap with the ground-truth patch.</li>
+            <li><strong>Ran Out of Max Turns:</strong> The agent successfully reproduced the issue and correctly localized the read and write locations, but reached the maximum iteration limit (100 turns) before completing the task.</li>
+            <li><strong>Incorrect Implementation:</strong> The case does not fall into any of the above categories; the agent appears to find the right location but implements an incorrect fix, resulting in failing tests.</li>
+          </ul>
+          <p>
+            The training progression shows a clear pattern. Early on, "Failed to Reproduce" errors (38.97%) dominate, indicating basic task misalignment. After epoch 1, this error vanishes, but "Ran Out of Max Turns" errors spike (35.14%), revealing a strategic planning deficit. In later epochs, "Incorrect Implementation" and "Localization Error" become the bottlenecks. This shift from process failures to reasoning failures motivates our combined approach: curriculum learning sequentially addresses the early and mid-stage errors by structuring task complexity, while step-level error masking specifically hones the fine-grained reasoning needed to overcome the persistent late-stage errors.
+          </p>
+
+          <div class="box" style="background-color: #f5f5f5; margin: 2rem 0;">
+            <h4 class="title is-5" style="margin-bottom: 1rem;">Takeaways</h4>
+            <ul>
+              <li>We refine conventional SFT for SWE tasks with two innovations: (1) <strong>step-level error masking</strong>, which enables the model to learn from effective intermediate actions, and (2) <strong>curriculum learning</strong>, which progressively increases task difficulty, approximated by the number of interaction turns.</li>
+              <li>Our refined SFT outperforms conventional SFT by <strong>3.8%</strong>, establishing new state-of-the-art performance among open-source models of comparable size on SWE-Bench Verified: SWE-Lego-Qwen3-8B hits <strong>42.2%</strong>, and SWE-Lego-Qwen3-32B reaches <strong>52.6%</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Test-time Scaling</h2>
+        
+        <div class="content has-text-justified">
+          <p>
+            Test-time scaling (TTS) can effectively improve the SWE agent performance by allocating additional compute during inference. Typically there are two complementary dimensions: <em>sequential scaling</em> with more interaction turns, and <em>parallel scaling</em> that generates multiple rollouts and selects the best via a verifier. However, it still remains unclear their optimal balance, given limited constraints on compute budget or latency. We first systematically investigate this trade-off and identify when to prioritize each dimension. We further investigate the design of verifier for better parallel scaling.
+          </p>
+
+          <h3 class="title is-4">Balancing Sequential and Parallel Scaling</h3>
+          <p>
+            We investigate resource allocation between sequential and parallel scaling by varying both the maximum interaction turns and the number of candidate rollouts. We use <em>latency</em> as the cost metric for budget control. For sequential turns, as the trajectory lengthens, the growing context requires more computation per turn, resulting in latency that scales super-linearly (between linear and quadratic) with respect to the number of interaction turns; In contrast, candidate rollouts are executed in batch, so latency exhibits sub-linear scaling with respect to the number of rollouts.
+          </p>
+          <p>
+            As shown in the figure below, sequential scaling is highly efficient in the low-turn regime: additional turns yields more environment feedback, enables error correction, and allows iterative refinement. This makes sequential scaling the preferred strategy under tight latency budgets. However, performance starts to saturate around 100–140 turns. The agent either succeeds within the allotted turns or encounters obstacles that additional turns alone cannot overcome. Beyond this saturation point, parallel scaling coupled with verifier-based selection becomes more effective, as independent trajectories explore diverse paths through the solution space. The iso-latency contours in the figure highlight this balance: under equivalent latency, the optimal allocation shifts from sequential-dominated to parallel-dominated as the total latency budget increases.
+          </p>
+
+          <div class="has-text-centered" style="margin: 2rem 0;">
+            <object data="./static/figures/tts_2d.pdf" type="application/pdf" width="100%" height="500px" style="max-width: 900px; border: 1px solid #ddd;">
+              <embed src="./static/figures/tts_2d.pdf" type="application/pdf" width="100%" height="500px" />
+              <p>Your browser does not support PDFs. <a href="./static/figures/tts_2d.pdf">Download the PDF</a>.</p>
+            </object>
+            <p class="has-text-centered" style="margin-top: 1rem; font-style: italic;">
+              <strong>Figure 7:</strong> Resolve rate on SWE-bench Verified as a function of maximum interaction turns (x-axis) and number of parallel rollouts (y-axis). Curves indicate iso-latency contours where different sequential-parallel combinations yield equivalent wall-clock time. Sequential scaling is most effective at low turn counts; after saturation, improvements are driven primarily by parallel scaling.
+            </p>
+          </div>
+
+          <h3 class="title is-4">Improved Parallel Scaling</h3>
+          <p>
+            During parallel scaling, a verifier takes a trajectory and its proposed patch and returns a score between 0 and 1 that reflects the likelihood of successful resolution. We compare two paradigms: the <em>regressive verifier</em>, which appends a scoring head to the backbone and is trained with binary cross-entropy loss, and the <em>generative verifier</em>, which formulates verification as text generation by predicting "yes" or "no" and computing the score from normalized token probabilities. The generative formulation aligns with the pre-trained next-token prediction objective, potentially better leveraging the model's inherent knowledge. For each test instance, we generate K candidate rollouts and let the verifier select the top-scoring one. TTS@K is the fraction of instances resolved under this top-1 selection from K candidates.
+          </p>
+
+          <h4 class="title is-5">Regressive vs. Generative Verifier</h4>
+          <p>
+            We compare the two paradigms using the same training data (5k resolved, 13k unresolved trajectories from real-world tasks) and the same backbone (e.g., Qwen3-8B). Empirically, we find that larger verifiers benefit stronger rollout models, so for 32B rollout models we use Qwen3-Coder-30B-A3B as the verifier. For consistency with prior work, we set the maximum interaction turns to 100 in all verifier experiments. As shown in the figure below, the generative verifier consistently outperforms the regressive one. At small K, both achieve similar TTS@K; as K increases, the regressive verifier plateaus while the generative verifier continues to improve. On SWE-Lego-Qwen3-8B, the gap reaches 2.8% at K=16 (49.6% vs. 46.8%). We hypothesize that it is because the generative formulation aligns with next-token prediction, better leveraging pre-trained semantics. We therefore adopt the generative paradigm.
+          </p>
+
+          <h4 class="title is-5">Comparison with Existing Verifiers</h4>
+          <p>
+            We compare SWE-Lego-Verifier-8B against publicly available verifiers on SWE-Lego-Qwen3-8B rollouts. Our verifier achieves TTS@16 of <strong>49.6%</strong>, outperforming OpenHands-Critic-32B (44.0%) and R2E-Gym-Verifier-14B (47.0%). Beyond absolute performance, we observe qualitatively different scaling behaviors across verifier paradigms. OpenHands-Critic-32B, which employs the regressive paradigm, exhibits performance degradation at higher K, a counterintuitive result indicating that larger candidate pools overwhelm its discriminative capacity. In contrast, both generative verifiers (ours and R2E-Gym) maintain monotonic improvement toward the Pass@K upper bound, further confirming that the generative formulation provides more robust scaling properties. The performance advantage over R2E-Gym-Verifier-14B likely stems from two factors: a larger volume of high-quality training trajectories and better distribution alignment between training data and SWE-Lego agent behaviors.
+          </p>
+
+          <div class="columns" style="margin: 2rem 0;">
+            <div class="column is-half">
+              <object data="./static/figures/TTS_ablation.pdf" type="application/pdf" width="100%" height="400px" style="border: 1px solid #ddd;">
+                <embed src="./static/figures/TTS_ablation.pdf" type="application/pdf" width="100%" height="400px" />
+                <p>Your browser does not support PDFs. <a href="./static/figures/TTS_ablation.pdf">Download the PDF</a>.</p>
+              </object>
+            </div>
+            <div class="column is-half">
+              <object data="./static/figures/TTS_benchmark.pdf" type="application/pdf" width="100%" height="400px" style="border: 1px solid #ddd;">
+                <embed src="./static/figures/TTS_benchmark.pdf" type="application/pdf" width="100%" height="400px" />
+                <p>Your browser does not support PDFs. <a href="./static/figures/TTS_benchmark.pdf">Download the PDF</a>.</p>
+              </object>
+            </div>
+          </div>
+          <p class="has-text-centered" style="margin-top: 1rem; font-style: italic;">
+            <strong>Figure 8:</strong> Parallel TTS performance on SWE-bench Verified. (a) Ablation on the verifier paradigm: generative verifiers consistently outperform regressive counterparts across model sizes (8B and 32B). (b) Comparison with publicly available verifiers: SWE-Lego-Verifier-8B outperforms OpenHands-Critic-32B and R2E-Gym-Verifier-14B, with the performance gap widening as rollouts increase.
+          </p>
+
+          <div class="box" style="background-color: #f5f5f5; margin: 2rem 0;">
+            <h4 class="title is-5" style="margin-bottom: 1rem;">Takeaways</h4>
+            <ul>
+              <li><strong>Sequential-then-Parallel:</strong> We suggest to prioritize sequential scaling before a certain saturation point, and then allocate remaining compute to parallel scaling.</li>
+              <li><strong>Generative &gt; Regressive:</strong> The generative verifier consistently outperforms the regressive variant for parallel scaling across different model sizes and rollout budgets.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Comparisons with Existing Methods</h2>
+        
+        <div class="content has-text-justified">
+          <p>
+            We compare the performance of SWE-Lego models with both proprietary and open-source baselines on SWE-bench Verified. As mentioned in the data section, Docker images of SWE-bench Verified released prior to Sep 3, 2025 may contain the ground truth commits, which can lead to Git hacking, e.g., via <code>git log --all</code> or by grepping commit messages. For fair comparisons with prior methods, we report our results both with and without <em>git hacking</em>. The results without hacking are obtained using the latest SWE-bench Verified Docker images. From the table below, we see that our <strong>SWE-Lego-Qwen3-8B</strong> achieves a <strong>42.2%</strong> resolve rate with refined SFT and reaches <strong>49.6%</strong> with further TTS@16, while <strong>SWE-Lego-Qwen3-32B</strong> attains <strong>52.6%</strong> with SFT and <strong>58.8%</strong> with TTS@16. These <em>hack-free</em> results surpass most open-source models and several larger proprietary models, even when their results are generally inflated by git hacking.
+          </p>
+
+          <div class="has-text-centered" style="margin: 2rem 0;">
+            <img src="./static/figures/exp.PNG" alt="Performance comparison" style="width: 100%; max-width: 1000px;">
+            <p class="has-text-centered" style="margin-top: 1rem; font-style: italic;">
+              <strong>Figure 9:</strong> Performance comparison on the SWE-bench Verified. Our results are reported in the "A/B" format, representing the results with and without Git hacking respectively.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@misc{swelego,
+      title={SWE-Lego: Pushing the Limits of Supervised Fine-tuning for Software Issue Resolving}, 
+      author={Chaofan Tao and Jierun Chen and Yuxin Jiang and Kaiqi Kou and Shaowei Wang and Ruoyu Wang and Xiaohui Li and Sidi Yang and Yiming Du and Jianbo Dai and Zhiming Mao and Xinyu Wang and Lifeng Shang and Haoli Bai},
+      year={2026},
+      eprint={2601.01426},
+      archivePrefix={arXiv},
+      primaryClass={cs.SE},
+      url={https://arxiv.org/abs/2601.01426}, 
+}</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <a class="icon-link" href="https://arxiv.org/abs/2601.01426">
+        <i class="ai ai-arxiv"></i>
+      </a>
+      <a class="icon-link" href="https://github.com/SWE-Lego/SWE-Lego">
+        <i class="fab fa-github"></i>
+      </a>
+      <a class="icon-link" href="https://huggingface.co/SWE-Lego/">
+        <i class="fab fa-huggingface"></i>
+      </a>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This website is licensed under a <a rel="license"
+                                                href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+          <p>
+            This means you are free to borrow the source code of this website,
+            we just ask that you link back to this page in the footer.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
+

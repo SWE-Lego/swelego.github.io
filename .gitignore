@@ -1,0 +1,11 @@
+# Exclude the paper source directory
+Pangu-SWE-V1-26-01-13/
+
+# Common gitignore entries
+.DS_Store
+*.swp
+*.swo
+*~
+.env
+node_modules/
+
