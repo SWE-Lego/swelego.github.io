@@ -118,8 +118,8 @@
               <span class="link-block">
                 <a href="https://huggingface.co/SWE-Lego/"
                    class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <img src="./static/images/hf-logo.PNG" alt="Hugging Face" style="height: 16px; width: auto; vertical-align: middle;">
+                  <span class="icon" style="display: inline-flex; align-items: center; justify-content: center;">
+                      <img src="./static/images/hf-logo.png" alt="Hugging Face" style="height: 18px; width: auto; max-width: 18px; object-fit: contain;">
                   </span>
                   <span>Hugging Face</span>
                 </a>
@@ -161,10 +161,7 @@
         <h2 class="title is-3">Main Results</h2>
         <div class="content has-text-justified">
           <div class="has-text-centered">
-            <object data="./static/figures/model_performance_scatter.pdf" type="application/pdf" width="100%" height="600px" style="max-width: 900px; border: 1px solid #ddd;">
-              <embed src="./static/figures/model_performance_scatter.pdf" type="application/pdf" width="100%" height="600px" />
-              <p>Your browser does not support PDFs. <a href="./static/figures/model_performance_scatter.pdf">Download the PDF</a>.</p>
-            </object>
+            <img src="./static/figures/model_performance_scatter.png" alt="Model Performance Scatter" style="width: 100%; max-width: 1000px; height: auto; border: 1px solid #ddd;">
           </div>
           <p class="has-text-centered" style="margin-top: 1rem; font-style: italic;">
             <strong>Figure 1:</strong> SWE-Lego models establish a new frontier on SWE-bench Verified, outperforming same-scale competitors. Notably, our results are based on hack-free evaluation, whereas prior works scores could be inflated by the Git hacking.
@@ -194,10 +191,7 @@
           </p>
 
           <div class="has-text-centered" style="margin: 2rem 0;">
-            <object data="./static/figures/data-pipeline-v2.pdf" type="application/pdf" width="100%" height="500px" style="max-width: 900px; border: 1px solid #ddd;">
-              <embed src="./static/figures/data-pipeline-v2.pdf" type="application/pdf" width="100%" height="500px" />
-              <p>Your browser does not support PDFs. <a href="./static/figures/data-pipeline-v2.pdf">Download the PDF</a>.</p>
-            </object>
+            <img src="./static/figures/data-pipeline-v2.png" alt="Data Pipeline" style="width: 100%; max-width: 1000px; height: auto; border: 1px solid #ddd;">
             <p class="has-text-centered" style="margin-top: 1rem; font-style: italic;">
               <strong>Figure 2:</strong> Our SWE‑Lego pipeline comprises three stages: environment construction from over 3,000 repositories; hybrid task creation by combining real pull requests with synthetic bugs; and expert‑trajectory generation and curation for SFT.
             </p>
@@ -206,7 +200,7 @@
           <div class="has-text-centered" style="margin: 2rem 0;">
             <img src="./static/figures/swe-data-table.PNG" alt="Dataset comparison" style="width: 100%; max-width: 900px;">
             <p class="has-text-centered" style="margin-top: 1rem; font-style: italic;">
-              <strong>Figure 3:</strong> Comparison of public SWE issue-resolving datasets and our SWE-Lego dataset. The proposed dataset combines real and synthetic instances at scale, with executable environments and a large pool of validated trajectories, providing a stronger foundation for training SWE agents. Note that SWE-Swiss and SWE-Fixer release only sub-trajectories, and therefore, counts of full trajectories are not reported. "Semi-resolved" means the trajectories do not pass all test cases but have partial correctness, e.g., correct file localization.
+              <strong>Figure 3:</strong> Comparison of public SWE issue-resolving datasets and our SWE-Lego dataset. The proposed dataset combines real and synthetic instances at scale, with executable environments and a large pool of validated trajectories.
             </p>
           </div>
 
@@ -214,18 +208,12 @@
           
           <h4 class="title is-5">Repository Collection and Sandbox Construction</h4>
           <p>
-            The proposed dataset is built upon SWE-rebench, a large collection of real-world executable repositories. We select over <strong>3,000</strong> Python-centric repositories with permissive licenses and active maintenance histories. To ensure reproducibility, we deploy a fully automated pipeline that parses configuration files (e.g., <code>setup.py</code>) to build Docker containers. Only repositories that successfully build and pass sanity tests are retained, serving as the verifiable "base plates" for our subsequent task construction.
+            The dataset is built upon SWE-rebench, selecting over <strong style="color: #0066cc;">3,000</strong> Python-centric repositories. We deploy a fully automated pipeline that parses configuration files to build Docker containers, ensuring reproducibility.
           </p>
 
           <h4 class="title is-5">Real-world and Synthetic Task Construction</h4>
           <p>
-            <em>Real-world tasks</em> are derived from resolved GitHub pull requests (PRs) paired with corresponding issue descriptions. They offer high authenticity with production-level bug complexity, but are often labor-intensive and limited in quantity due to the strict filtering criteria. Moreover, each real-world task requires a unique sandbox aligned with the pre-fix snapshot. While SWE-smith proposes a "PR mirror" method to generate real-world instances (prompting LLMs to revert PR edits via .diff plaintext instead of checking out the base commits), we find this approach yields lower-quality data compared to directly collecting PRs that satisfy SWE-rebench's filtering rules. Thus, we adopt the latter strategy for real-world task construction.
-          </p>
-          <p>
-            <em>Synthetic tasks</em>, by contrast, are generated via active bug injection following SWE-smith, leveraging two core techniques: (i) <em>LLM Rewrite</em>: prompting models to rewrite code using only function headers and docstrings; (ii) <em>AST Reformulation</em>: extracting abstract syntax trees (ASTs) for classes/functions and applying random transformations, e.g., removing conditionals/loops, modifying operators or dependencies. Synthetic tasks enable high scalability and efficiency, as they are not constrained by the availability of filtered real PRs. Even repositories with no qualified PRs can be used to create large-scale tasks at low cost. Additionally, synthetic tasks from the same repository share a single sandbox environment, since all bugs are injected into the same codebase version.
-          </p>
-          <p>
-            These two data sources are complementary for scaling SWE tasks: real-world data provides <em>depth</em> (complexity and realism), while synthetic data provides <em>breadth</em> (quantity and coverage). We observe a stark contrast: real-world instances touch more files and change more lines than synthetic ones. This confirms that real-world data captures the sprawl of complex bugs, whereas synthetic data offers focused, surgical training signals and yields a higher rate of valid trajectories for training. For a fixed set of repositories, scaling synthetic data, e.g., from "real only" to "real + 5 synthetic insts./repo", consistently improves both the number of valid expert trajectories and the resolve rate of the trained models. This shows that scaling executable hybrid data, rather than real instance alone, is key to obtaining richer supervision signals and higher downstream performance.
+            <em>Real-world tasks</em> are derived from resolved GitHub pull requests, offering high authenticity with production-level bug complexity, but are often labor-intensive and limited in quantity. <em>Synthetic tasks</em> are generated via active bug injection, leveraging <strong style="color: #0066cc;">LLM Rewrite</strong> (prompting models to rewrite code using only function headers and docstrings) and <strong style="color: #0066cc;">AST Reformulation</strong> (extracting abstract syntax trees and applying random transformations) techniques, enabling high scalability and efficiency. These two data sources are complementary: real-world data provides <strong style="color: #0066cc;">depth</strong> (complexity and realism), while synthetic data provides <strong style="color: #0066cc;">breadth</strong> (quantity and coverage). For a fixed set of repositories, scaling synthetic data consistently improves both the number of valid expert trajectories and the resolve rate of trained models.
           </p>
 
           <h3 class="title is-4">Trajectory Rollout and Validation</h3>
@@ -234,34 +222,19 @@
           </p>
 
           <div class="has-text-centered" style="margin: 2rem 0;">
-            <object data="./static/figures/traj_generation_practices_cropped_v3.pdf" type="application/pdf" width="100%" height="500px" style="max-width: 900px; border: 1px solid #ddd;">
-              <embed src="./static/figures/traj_generation_practices_cropped_v3.pdf" type="application/pdf" width="100%" height="500px" />
-              <p>Your browser does not support PDFs. <a href="./static/figures/traj_generation_practices_cropped_v3.pdf">Download the PDF</a>.</p>
-            </object>
+            <img src="./static/figures/traj_generation_practices_cropped_v3.png" alt="Trajectory Generation Practices" style="width: 100%; max-width: 1000px; height: auto; border: 1px solid #ddd;">
             <p class="has-text-centered" style="margin-top: 1rem; font-style: italic;">
               <strong>Figure 4:</strong> Examples of problematic commands or tool interactions: (a) high‑risk commands that can cause Git hacking; (b) <code>view_range</code> parameter mis-specification; (c) ineffective <code>task_tracker</code>.
             </p>
           </div>
 
-          <h4 class="title is-5">Preventing Git Hacking</h4>
-          <p>
-            We sanitize repository history to prevent agents from "hacking" git metadata. For real instances, we remove commits dated after issue creation. For synthetic instances, we remove the entire git history, forcing genuine reasoning about code and tests.
-          </p>
+          <p><strong>Preventing Git Hacking:</strong> We sanitize repository history to prevent agents from "hacking" git metadata. For real instances, we remove commits dated after issue creation. For synthetic instances, we remove the entire git history, forcing genuine reasoning about code and tests.</p>
 
-          <h4 class="title is-5">Handling Malformed Tool Errors</h4>
-          <p>
-            We apply lightweight post-hoc correction for malformed tool calls, parsing strings to integers and clipping ranges to valid spans, improving code inspection reliability.
-          </p>
+          <p><strong>Handling Malformed Tool Errors:</strong> We apply lightweight post-hoc correction for malformed tool calls, parsing strings to integers and clipping ranges to valid spans, improving code inspection reliability.</p>
 
-          <h4 class="title is-5">Pruning Ineffective Tools</h4>
-          <p>
-            We restrict the tool set to four essential operations: <code>execute_bash</code>, <code>str_replace_editor</code>, <code>think</code>, and <code>finish</code>, keeping trajectories streamlined.
-          </p>
+          <p><strong>Pruning Ineffective Tools:</strong> We restrict the tool set to four essential operations: <code>execute_bash</code>, <code>str_replace_editor</code>, <code>think</code>, and <code>finish</code>, keeping trajectories streamlined.</p>
 
-          <h4 class="title is-5">Validation and Filtering</h4>
-          <p>
-            We filter low-quality resolved trajectories and recycle <strong style="color: #0066cc;">semi-resolved trajectories</strong> (correctly locating buggy files but failing to fix), resulting in <strong style="color: #0066cc;">4k</strong> additional trajectories and a +1.2% performance boost.
-          </p>
+          <p><strong>Validation and Filtering:</strong> We filter low-quality resolved trajectories and recycle <strong style="color: #0066cc;">semi-resolved trajectories</strong> (correctly locating buggy files but failing to fix), resulting in <strong style="color: #0066cc;">4k</strong> additional trajectories and a +1.2% performance boost.</p>
 
           <div class="box" style="background-color: #f5f5f5; margin: 2rem 0;">
             <h4 class="title is-5" style="margin-bottom: 1rem;">Takeaways</h4>
@@ -293,10 +266,7 @@
           </p>
 
           <div class="has-text-centered" style="margin: 2rem 0;">
-            <object data="./static/figures/error_mask.pdf" type="application/pdf" width="100%" height="500px" style="max-width: 900px; border: 1px solid #ddd;">
-              <embed src="./static/figures/error_mask.pdf" type="application/pdf" width="100%" height="500px" />
-              <p>Your browser does not support PDFs. <a href="./static/figures/error_mask.pdf">Download the PDF</a>.</p>
-            </object>
+            <img src="./static/figures/error_mask.png" alt="Error Masking" style="width: 100%; max-width: 1000px; height: auto; border: 1px solid #ddd;">
             <p class="has-text-centered" style="margin-top: 1rem; font-style: italic;">
               <strong>Figure 5:</strong> An example of step-level error masking, which maintains the complete trajectory context while selectively masking the loss calculation on incorrect agent responses.
             </p>
@@ -312,10 +282,7 @@
 
           <div class="columns" style="margin: 2rem 0;">
             <div class="column is-half">
-              <object data="./static/figures/corr_turn_resolved.pdf" type="application/pdf" width="100%" height="400px" style="border: 1px solid #ddd;">
-                <embed src="./static/figures/corr_turn_resolved.pdf" type="application/pdf" width="100%" height="400px" />
-                <p>Your browser does not support PDFs. <a href="./static/figures/corr_turn_resolved.pdf">Download the PDF</a>.</p>
-              </object>
+              <img src="./static/figures/corr_turn_resolved.png" alt="Correlation Turn Resolved" style="width: 100%; height: auto; border: 1px solid #ddd;">
               <p class="has-text-centered" style="margin-top: 1rem; font-style: italic; font-size: 0.9em;">
                 <strong>Figure 6:</strong> Correlation between number of turns and average resolve rate.
               </p>
@@ -362,12 +329,9 @@
           </p>
 
           <div class="has-text-centered" style="margin: 2rem 0;">
-            <object data="./static/figures/tts_2d.pdf" type="application/pdf" width="100%" height="500px" style="max-width: 900px; border: 1px solid #ddd;">
-              <embed src="./static/figures/tts_2d.pdf" type="application/pdf" width="100%" height="500px" />
-              <p>Your browser does not support PDFs. <a href="./static/figures/tts_2d.pdf">Download the PDF</a>.</p>
-            </object>
+            <img src="./static/figures/tts_2d.png" alt="TTS 2D" style="width: 100%; max-width: 1000px; height: auto; border: 1px solid #ddd;">
             <p class="has-text-centered" style="margin-top: 1rem; font-style: italic;">
-              <strong>Figure 7:</strong> Resolve rate on SWE-bench Verified as a function of maximum interaction turns (x-axis) and number of parallel rollouts (y-axis). Curves indicate iso-latency contours where different sequential-parallel combinations yield equivalent wall-clock time. Sequential scaling is most effective at low turn counts; after saturation, improvements are driven primarily by parallel scaling.
+              <strong>Figure 7:</strong> Resolve rate as a function of interaction turns (x-axis) and parallel rollouts (y-axis). Sequential scaling is most effective at low turn counts; after saturation, improvements are driven primarily by parallel scaling.
             </p>
           </div>
 
@@ -388,20 +352,14 @@
 
           <div class="columns" style="margin: 2rem 0;">
             <div class="column is-half">
-              <object data="./static/figures/TTS_ablation.pdf" type="application/pdf" width="100%" height="400px" style="border: 1px solid #ddd;">
-                <embed src="./static/figures/TTS_ablation.pdf" type="application/pdf" width="100%" height="400px" />
-                <p>Your browser does not support PDFs. <a href="./static/figures/TTS_ablation.pdf">Download the PDF</a>.</p>
-              </object>
+              <img src="./static/figures/TTS_ablation.png" alt="TTS Ablation" style="width: 100%; height: auto; border: 1px solid #ddd;">
             </div>
             <div class="column is-half">
-              <object data="./static/figures/TTS_benchmark.pdf" type="application/pdf" width="100%" height="400px" style="border: 1px solid #ddd;">
-                <embed src="./static/figures/TTS_benchmark.pdf" type="application/pdf" width="100%" height="400px" />
-                <p>Your browser does not support PDFs. <a href="./static/figures/TTS_benchmark.pdf">Download the PDF</a>.</p>
-              </object>
+              <img src="./static/figures/TTS_benchmark.png" alt="TTS Benchmark" style="width: 100%; height: auto; border: 1px solid #ddd;">
             </div>
           </div>
           <p class="has-text-centered" style="margin-top: 1rem; font-style: italic;">
-            <strong>Figure 8:</strong> Parallel TTS performance on SWE-bench Verified. (a) Ablation on the verifier paradigm: generative verifiers consistently outperform regressive counterparts across model sizes (8B and 32B). (b) Comparison with publicly available verifiers: SWE-Lego-Verifier-8B outperforms OpenHands-Critic-32B and R2E-Gym-Verifier-14B, with the performance gap widening as rollouts increase.
+            <strong>Figure 8:</strong> Parallel TTS performance on SWE-bench Verified. (a) Generative verifiers consistently outperform regressive counterparts. (b) SWE-Lego-Verifier-8B outperforms OpenHands-Critic-32B and R2E-Gym-Verifier-14B.
           </p>
 
           <div class="box" style="background-color: #f5f5f5; margin: 2rem 0;">
