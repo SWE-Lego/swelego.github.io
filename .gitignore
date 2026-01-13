@@ -2,7 +2,7 @@
 Pangu-SWE-V1-26-01-13/
 
 # Exclude unused figures directory (using static/figures instead)
-figures/
+/figures/
 
 # Common gitignore entries
 .DS_Store
