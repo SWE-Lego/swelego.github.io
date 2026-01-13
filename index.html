@@ -148,7 +148,7 @@
             <li>A <strong style="color: #0066cc;">well-trained verifier</strong> for improving test-time scaling (TTS).</li>
           </ul>
           <p>
-            Our fine-tuned models are trained exclusively with SFT from Qwen3-8B and Qwen3-32B. Their effectiveness is demonstrated on SWE-Bench-Verified: <strong style="color: #0066cc;">SWE-Lego-Qwen3-8B: 42.2%</strong> Pass@1, <strong style="color: #0066cc;">49.6%</strong> TTS@16; <strong style="color: #0066cc;">SWE-Lego-Qwen3-32B: 52.6%</strong> Pass@1, <strong style="color: #0066cc;">58.8%</strong> TTS@16. We've open-sourced everything—our dataset, code, and training scripts, for everyone to progress on scaling and improving software engineering agents.
+            Our fine-tuned models are trained exclusively with SFT from Qwen3-8B and Qwen3-32B. Their effectiveness is demonstrated on SWE-bench Verified: <strong style="color: #0066cc;">SWE-Lego-Qwen3-8B: 42.2%</strong> Pass@1, <strong style="color: #0066cc;">49.6%</strong> TTS@16; <strong style="color: #0066cc;">SWE-Lego-Qwen3-32B: 52.6%</strong> Pass@1, <strong style="color: #0066cc;">58.8%</strong> TTS@16. We've open-sourced everything—our dataset, code, and training scripts, for everyone to progress on scaling and improving software engineering agents.
           </p>
         </div>
       </div>
@@ -164,7 +164,7 @@
             <img src="./static/figures/model_performance_scatter.png" alt="Model Performance Scatter" style="width: 100%; max-width: 1000px; height: auto; border: 1px solid #ddd;">
           </div>
           <p class="has-text-centered" style="margin-top: 1rem; font-style: italic;">
-            <strong>Figure 1:</strong> SWE-Lego models establish a new frontier on SWE-bench Verified, outperforming same-scale competitors. Notably, our results are based on hack-free evaluation, whereas prior works scores could be inflated by the Git hacking.
+            <strong>Figure 1:</strong> SWE-Lego models establish a new frontier on SWE-bench Verified, outperforming same-scale competitors. Notably, our results are based on hack-free evaluation, whereas prior work scores could be inflated by the Git hacking.
           </p>
         </div>
       </div>
@@ -240,7 +240,7 @@
             <h4 class="title is-5" style="margin-bottom: 1rem;">Takeaways</h4>
             <ul>
               <li>We introduce the <strong style="color: #0066cc;">SWE-Lego</strong> dataset, comprising <strong style="color: #0066cc;">32k</strong> high-quality software engineering task instances and <strong style="color: #0066cc;">18k</strong> expert trajectories, the core building brick for training effective SWE agents.</li>
-              <li>We demonstrate that combining real-world and synthetic data yields complementary benefits in both <strong style="color: #0066cc;">quantity and quality</strong>. Moverover, trajectory curation and filtering further enhance data utility, thereby improving the issue resolving rate.</li>
+              <li>We demonstrate that combining real-world and synthetic data yields complementary benefits in both <strong style="color: #0066cc;">quantity and quality</strong>. Moreover, trajectory curation and filtering further enhance data utility, thereby improving the issue resolving rate.</li>
             </ul>
           </div>
         </div>
@@ -303,7 +303,7 @@
             <h4 class="title is-5" style="margin-bottom: 1rem;">Takeaways</h4>
             <ul>
               <li>We refine conventional SFT for SWE tasks with two innovations: (1) <strong style="color: #0066cc;">step-level error masking</strong>, which enables the model to learn from effective intermediate actions, and (2) <strong style="color: #0066cc;">curriculum learning</strong>, which progressively increases task difficulty, approximated by the number of interaction turns.</li>
-              <li>Our refined SFT outperforms conventional SFT by <strong style="color: #0066cc;">3.8%</strong>, establishing new state-of-the-art performance among open-source models of comparable size on SWE-Bench Verified: SWE-Lego-Qwen3-8B hits <strong style="color: #0066cc;">42.2%</strong>, and SWE-Lego-Qwen3-32B reaches <strong style="color: #0066cc;">52.6%</strong>.</li>
+              <li>Our refined SFT outperforms conventional SFT by <strong style="color: #0066cc;">3.8%</strong>, establishing new state-of-the-art performance among open-source models of comparable size on SWE-bench Verified: SWE-Lego-Qwen3-8B hits <strong style="color: #0066cc;">42.2%</strong>, and SWE-Lego-Qwen3-32B reaches <strong style="color: #0066cc;">52.6%</strong>.</li>
             </ul>
           </div>
         </div>
@@ -365,7 +365,7 @@
           <div class="box" style="background-color: #f5f5f5; margin: 2rem 0;">
             <h4 class="title is-5" style="margin-bottom: 1rem;">Takeaways</h4>
             <ul>
-              <li><strong style="color: #0066cc;">Sequential-then-Parallel:</strong> We suggest to prioritize sequential scaling before a certain saturation point, and then allocate remaining compute to parallel scaling.</li>
+              <li><strong style="color: #0066cc;">Sequential-then-Parallel:</strong> We suggest prioritizing sequential scaling before a certain saturation point, and then allocating remaining compute to parallel scaling.</li>
               <li><strong style="color: #0066cc;">Generative &gt; Regressive:</strong> The generative verifier consistently outperforms the regressive variant for parallel scaling across different model sizes and rollout budgets.</li>
             </ul>
           </div>
